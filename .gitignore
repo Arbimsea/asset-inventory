@@ -1,0 +1,45 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# rahasia dan data
+/database/*.sqlite*
+/.env.*
+!/.env.example
+*.pem
+# unggahan pengguna (gambar bawaan tetap ikut)
+/public/static/uploads/*
+!/public/static/uploads/gambar-*
+!/public/static/uploads/logo-aset.png
+# berkas bantu lokal
+/CLAUDE.md
+/AGENTS.md
+/asset-baru/
+/storage/logs/*.log
+*.zip
+/build
+/dist

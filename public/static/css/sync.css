@@ -1,0 +1,36 @@
+@media screen {
+html[data-latar=terang] body :is(.card,.set-panel,.stat-mini,.profile-card,.kpi-box,.gauge-box,.donut-box,.rp-chart-box,.rp-spark-box,.rp-gauge,.md-box,.scan-box,.sig-box,.empty-state,.page-title-box,.modal-content,.guide-strip){background:#ffffff!important;border-color:#cbd5e1!important;color:#0f172a!important}
+html[data-latar=terang] body :is(.card-header,.set-panel-head,.profile-card-head,.rp-head,.dash-head,.modal-header,.modal-footer,.sg-head,thead th){background:#f1f5f9!important;border-color:#cbd5e1!important;color:#0f172a!important}
+html[data-latar=terang] body :is(.card,.set-panel,.stat-mini,.profile-card,.kpi-box,.gauge-box,.donut-box,.rp-chart-box,.rp-spark-box,.rp-gauge,.md-box,.scan-box,.sig-box,.empty-state,.page-title-box,.modal-content,.guide-strip) :is(h1,h2,h3,h4,h5,h6,span,div,label,strong,b,li,dt,dd,td,th):not([class*=badge]):not([class*=status]):not([class*=role]):not([class*=avatar]):not([class*=btn]):not(.btn *):not([class*=badge] *){color:#0f172a!important;-webkit-text-fill-color:#0f172a!important;text-shadow:none!important}
+html[data-latar=terang] body :is(.card,.set-panel,.stat-mini,.profile-card,.kpi-box,.gauge-box,.donut-box,.rp-chart-box,.rp-spark-box,.rp-gauge,.md-box,.scan-box,.sig-box,.empty-state,.page-title-box,.modal-content,.guide-strip) :is(p,small,.profile-id-email,.profile-id-meta *):not([class*=badge]):not([class*=status]):not([class*=role]):not([class*=avatar]):not([class*=btn]):not(.btn *):not([class*=badge] *){color:#475569!important;-webkit-text-fill-color:#475569!important;text-shadow:none!important}
+html[data-latar=terang] body :is(.card,.set-panel,.stat-mini,.profile-card,.kpi-box,.gauge-box,.donut-box,.rp-chart-box,.rp-spark-box,.rp-gauge,.md-box,.scan-box,.sig-box,.empty-state,.page-title-box,.modal-content,.guide-strip) a:not([class*=btn]){color:#14539a!important}
+html[data-latar=terang] body :is(.card,.set-panel,.stat-mini,.profile-card,.kpi-box,.gauge-box,.donut-box,.rp-chart-box,.rp-spark-box,.rp-gauge,.md-box,.scan-box,.sig-box,.empty-state,.page-title-box,.modal-content,.guide-strip) :is(.profile-card-body,.card-body,.set-panel-body,.profile-id,.modal-body,table,tbody tr,tbody td){background:transparent!important;border-color:#cbd5e1!important}
+html[data-latar=terang] body .content-body :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]),select,textarea){background:#ffffff!important;color:#0f172a!important;-webkit-text-fill-color:#0f172a!important;border:1px solid #cbd5e1!important;opacity:1!important}
+html[data-latar=terang] body .content-body ::placeholder{color:#475569!important;-webkit-text-fill-color:#475569!important}
+html[data-latar=gelap] body :is(.card,.set-panel,.stat-mini,.profile-card,.kpi-box,.gauge-box,.donut-box,.rp-chart-box,.rp-spark-box,.rp-gauge,.md-box,.scan-box,.sig-box,.empty-state,.page-title-box,.modal-content,.guide-strip){background:#111a2b!important;border-color:#2c3b55!important;color:#f1f5f9!important}
+html[data-latar=gelap] body :is(.card-header,.set-panel-head,.profile-card-head,.rp-head,.dash-head,.modal-header,.modal-footer,.sg-head,thead th){background:#18243a!important;border-color:#2c3b55!important;color:#f1f5f9!important}
+html[data-latar=gelap] body :is(.card,.set-panel,.stat-mini,.profile-card,.kpi-box,.gauge-box,.donut-box,.rp-chart-box,.rp-spark-box,.rp-gauge,.md-box,.scan-box,.sig-box,.empty-state,.page-title-box,.modal-content,.guide-strip) :is(h1,h2,h3,h4,h5,h6,span,div,label,strong,b,li,dt,dd,td,th):not([class*=badge]):not([class*=status]):not([class*=role]):not([class*=avatar]):not([class*=btn]):not(.btn *):not([class*=badge] *){color:#f1f5f9!important;-webkit-text-fill-color:#f1f5f9!important;text-shadow:none!important}
+html[data-latar=gelap] body :is(.card,.set-panel,.stat-mini,.profile-card,.kpi-box,.gauge-box,.donut-box,.rp-chart-box,.rp-spark-box,.rp-gauge,.md-box,.scan-box,.sig-box,.empty-state,.page-title-box,.modal-content,.guide-strip) :is(p,small,.profile-id-email,.profile-id-meta *):not([class*=badge]):not([class*=status]):not([class*=role]):not([class*=avatar]):not([class*=btn]):not(.btn *):not([class*=badge] *){color:#b6c2d4!important;-webkit-text-fill-color:#b6c2d4!important;text-shadow:none!important}
+html[data-latar=gelap] body :is(.card,.set-panel,.stat-mini,.profile-card,.kpi-box,.gauge-box,.donut-box,.rp-chart-box,.rp-spark-box,.rp-gauge,.md-box,.scan-box,.sig-box,.empty-state,.page-title-box,.modal-content,.guide-strip) a:not([class*=btn]){color:#8ec5ff!important}
+html[data-latar=gelap] body :is(.card,.set-panel,.stat-mini,.profile-card,.kpi-box,.gauge-box,.donut-box,.rp-chart-box,.rp-spark-box,.rp-gauge,.md-box,.scan-box,.sig-box,.empty-state,.page-title-box,.modal-content,.guide-strip) :is(.profile-card-body,.card-body,.set-panel-body,.profile-id,.modal-body,table,tbody tr,tbody td){background:transparent!important;border-color:#2c3b55!important}
+html[data-latar=gelap] body .content-body :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]),select,textarea){background:#0b1322!important;color:#f1f5f9!important;-webkit-text-fill-color:#f1f5f9!important;border:1px solid #2c3b55!important;opacity:1!important}
+html[data-latar=gelap] body .content-body ::placeholder{color:#b6c2d4!important;-webkit-text-fill-color:#b6c2d4!important}
+}
+/* WhatsApp Admin: kolom dan tombol mengikuti tema dan mode */
+@media screen {
+#wa_admin{box-sizing:border-box;padding:10px 12px;border-radius:8px;font:inherit}
+html body .content-body form:has(#wa_admin) label{display:block;font-weight:600}
+html body .content-body form:has(#wa_admin) button{width:100%;padding:11px;border:0!important;border-radius:8px;cursor:pointer;font-weight:700;background:var(--blue-accent,#1d4ed8)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-latar] body.mc-cyber .content-body form:has(#wa_admin) button{background:#0e7490!important}
+html[data-latar] body #wa_admin:focus{outline:2px solid var(--blue-accent,#22d3ee);outline-offset:1px}
+}
+
+html.tanpa-transisi *, html.tanpa-transisi *::before, html.tanpa-transisi *::after { transition: none !important }
+/* warna tetap untuk kolom cari, tombol pilih file, dan ikon tombol */
+@media screen {
+html[data-latar=gelap] body input[placeholder^="Cari aset"] { background: #111a2b !important; color: #f1f5f9 !important; -webkit-text-fill-color: #f1f5f9 !important; border-color: #2c3b55 !important }
+html[data-latar=terang] body input[placeholder^="Cari aset"] { background: #fff !important; color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; border-color: #cbd5e1 !important }
+html[data-latar] body input[placeholder^="Cari aset"]::placeholder { color: #8391a8 !important; -webkit-text-fill-color: #8391a8 !important }
+html[data-latar] body input[type=file]::file-selector-button { background: var(--blue-accent, #1d4ed8); color: #fff; -webkit-text-fill-color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; margin-right: 10px; cursor: pointer }
+html[data-latar] body .content-body :is(.btn, button) i { color: inherit !important; -webkit-text-fill-color: currentColor !important }
+}

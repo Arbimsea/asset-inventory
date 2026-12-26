@@ -1,0 +1,219 @@
+/* =========================================================
+   INTERAKSI 3D — berlaku untuk TIGA tema (cyber / pro / pixel)
+   Dimuat terakhir supaya bisa menimpa aturan tema.
+   Kelas .it3d dipasang oleh interactive.js pada kartu & panel.
+   ========================================================= */
+
+/* ---------- dasar: kemiringan mengikuti pointer ---------- */
+.it3d {
+    transform: perspective(900px) rotateX(var(--itx, 0deg)) rotateY(var(--ity, 0deg));
+    transition: transform .3s cubic-bezier(.2, .7, .3, 1), box-shadow .3s ease, border-color .2s ease;
+    will-change: transform;
+}
+
+/* Saat modal terbuka atau dokumen sedang dicetak, kemiringan dilepas:
+   transform membuat elemen jadi containing block dan mengacaukan posisi fixed. */
+html.tilt-off .it3d {
+    transform: none !important;
+    will-change: auto;
+}
+
+.kpi-card.it3d:hover,
+.card.it3d:hover,
+.rp.it3d:hover,
+.profile-id.it3d:hover,
+.guide-strip.it3d:hover,
+.set-panel.it3d:hover,
+.tile.it3d:hover {
+    transform: perspective(900px) rotateX(var(--itx, 0deg)) rotateY(var(--ity, 0deg)) translateY(-4px);
+}
+
+/* ---------- Transhumanisme (cyber): glow neon saat miring ---------- */
+body.mc-cyber .it3d:hover {
+    border-color: rgba(0, 229, 255, .55);
+    box-shadow: 0 0 0 1px rgba(0, 229, 255, .25), 0 14px 34px -14px rgba(0, 229, 255, .45);
+}
+body.mc-cyber.cyber-light .it3d:hover {
+    border-color: rgba(0, 128, 160, .5);
+    box-shadow: 0 12px 26px -14px rgba(8, 32, 46, .45);
+}
+/* latar cyber ikut bergeser halus mengikuti pointer */
+body.mc-cyber.has-parallax {
+    background-position: var(--pbx, 0px) var(--pby, 0px);
+    transition: background-position .45s ease-out;
+}
+
+/* ---------- Profesional: elevasi tenang, tanpa glow ---------- */
+body.mc-pro .it3d:hover {
+    transform: perspective(1100px) rotateX(var(--itx, 0deg)) rotateY(var(--ity, 0deg)) translateY(-3px);
+    border-color: var(--blue-accent);
+    box-shadow: var(--shadow-lg);
+}
+body.mc-pro .tile.it3d:hover { border-color: rgba(0, 0, 0, .18); }
+
+/* ---------- Pixel: tetap gaya blok tebal berbayang keras ---------- */
+body.mc-pixel { --pbx: 0px; --pby: 0px; }
+body.mc-pixel.has-parallax {
+    background-position: var(--pbx, 0px) var(--pby, 0px);
+    transition: background-position .35s ease-out;
+}
+body.mc-pixel .it3d { transition: transform .25s ease-out, box-shadow .25s ease-out, border-color .2s ease-out; }
+body.mc-pixel .kpi-card.it3d:hover,
+body.mc-pixel .card.it3d:hover,
+body.mc-pixel .rp.it3d:hover,
+body.mc-pixel .profile-id.it3d:hover,
+body.mc-pixel .guide-strip.it3d:hover,
+body.mc-pixel .set-panel.it3d:hover {
+    transform: perspective(700px) rotateX(var(--itx, 0deg)) rotateY(var(--ity, 0deg)) translateY(-3px);
+}
+body.mc-pixel .kpi-card.it3d:hover,
+body.mc-pixel .card.it3d:hover {
+    border-color: #2E2115;
+    box-shadow: inset 0 4px 0 rgba(255, 255, 255, .55), inset 0 -4px 0 rgba(95, 70, 40, .22), 8px 9px 0 rgba(53, 40, 28, .30);
+}
+
+/* ---------- Tombol & tautan: angkat halus di semua tema ---------- */
+body.mc-cyber .btn:hover,
+body.mc-pro .btn:hover { transform: translateY(-2px); }
+body.mc-cyber .btn:hover:active,
+body.mc-pro .btn:hover:active { transform: translateY(0); }
+body.mc-pixel .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .35), inset -2px -2px 0 rgba(0, 0, 0, .22), 5px 5px 0 #34210F;
+}
+body.mc-pixel .btn-sm:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .35), inset -2px -2px 0 rgba(0, 0, 0, .22), 3px 4px 0 #34210F;
+}
+body.mc-pixel .btn:hover:active {
+    transform: translate(2px, 2px);
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .35), inset -2px -2px 0 rgba(0, 0, 0, .22), 1px 1px 0 #34210F;
+}
+
+body.mc-pixel .nav-link:hover { transform: translateX(5px); }
+body.mc-cyber .nav-link:hover,
+body.mc-pro .nav-link:hover { transform: translateX(3px); }
+body.mc-pixel .btn-icon:hover,
+body.mc-pixel .user-menu-pill:hover { transform: translateY(-2px); }
+
+/* ---------- Baris tabel: menanjak / menonjol ---------- */
+.custom-table tbody tr { transition: transform .15s ease-out, background-color .15s ease-out; }
+body.mc-pixel .custom-table tbody tr:hover { transform: translateX(4px); }
+body.mc-pro .custom-table tbody tr:hover { transform: translateX(3px); }
+body.mc-cyber .custom-table tbody tr:hover { transform: translateX(3px); }
+
+/* ---------- Modal masuk dengan efek 3D pop ---------- */
+@keyframes it3d-pop {
+    from { opacity: 0; transform: perspective(800px) rotateX(-14deg) translateY(26px) scale(.96); }
+    to   { opacity: 1; transform: perspective(800px) rotateX(0deg) translateY(0) scale(1); }
+}
+body.mc-pixel .modal-dialog { animation: it3d-pop .35s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+body.mc-cyber .modal-dialog,
+body.mc-pro .modal-dialog { animation: it3d-pop .28s ease-out backwards; }
+
+/* ---------- Konten muncul bertahap (semua tema) ----------
+   fill-mode pakai `backwards`, bukan `both`: nilai akhir animasi
+   akan mengunci transform dan mematikan kemiringan pointer. */
+@keyframes it3d-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter .content-body > * { animation: it3d-in .4s ease-out backwards; }
+.page-enter .content-body > *:nth-child(2) { animation-delay: .06s; }
+.page-enter .content-body > *:nth-child(3) { animation-delay: .12s; }
+.page-enter .content-body > *:nth-child(4) { animation-delay: .18s; }
+.page-enter .content-body > *:nth-child(5) { animation-delay: .24s; }
+.page-enter .content-body > *:nth-child(n+6) { animation-delay: .30s; }
+/* kartu statistik & tile ikut naik satu per satu */
+@keyframes it3d-tile {
+    from { opacity: 0; transform: perspective(900px) translateY(18px) rotateX(10deg); }
+    to   { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg); }
+}
+.page-enter .rp-tiles .tile { animation: it3d-tile .45s cubic-bezier(.2, .8, .3, 1) backwards; }
+.page-enter .rp-tiles .tile:nth-child(2) { animation-delay: .08s; }
+.page-enter .rp-tiles .tile:nth-child(3) { animation-delay: .16s; }
+
+/* ---------- Sapaan suara setelah login (greeting.js) ----------
+   Warna memakai variabel tema supaya ikut gelap/terang dan ikut tema cyber/pixel. */
+#voice-hello {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 1200;
+    max-width: min(380px, calc(100vw - 32px));
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue-accent);
+    background: var(--bg-panel);
+    color: var(--slate-900);
+    box-shadow: 0 16px 34px -16px rgba(8, 24, 40, .5);
+    animation: vh-in .3s ease-out backwards;
+}
+#voice-hello p { margin: 0; font-size: 14.5px; line-height: 1.35; }
+#voice-hello button {
+    flex: none;
+    font-size: 12.5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+#voice-hello.vh-out { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
+@keyframes vh-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Layar sentuh: kartu bergoyang sendiri ----------
+   Di HP pointer tidak pernah melayang di atas kartu, jadi kemiringan
+   dijalankan sebagai animasi pelan. Kelas .it3d-touch dipasang
+   interactive.js. Tema Profesional yang sedang pakai WebGL (html.gl-on)
+   dilewati: baloknya sudah digerakkan JavaScript tiap frame. */
+@keyframes it3d-touch-in {
+    from { opacity: 0; transform: perspective(900px) translateY(14px); }
+    to   { opacity: 1; transform: perspective(900px) translateY(0); }
+}
+@keyframes it3d-touch-sway {
+    0%   { transform: perspective(900px) rotateX(2.2deg) rotateY(-2.6deg); }
+    50%  { transform: perspective(900px) rotateX(-2.2deg) rotateY(2.6deg) translateY(-4px); }
+    100% { transform: perspective(900px) rotateX(2.2deg) rotateY(-2.6deg); }
+}
+@media (hover: none) {
+    html:not(.gl-on):not(.tilt-off) .it3d-touch {
+        animation: it3d-touch-in .45s ease-out backwards, it3d-touch-sway 9s ease-in-out .6s infinite;
+    }
+    /* tidak semua kartu bergerak serempak supaya terlihat tiga dimensi */
+    html:not(.gl-on):not(.tilt-off) .it3d-touch:nth-child(2n) { animation-delay: .06s, 1.6s; }
+    html:not(.gl-on):not(.tilt-off) .it3d-touch:nth-child(3n) { animation-delay: .12s, 2.6s; }
+    html:not(.gl-on):not(.tilt-off) .it3d-touch:nth-child(4n) { animation-delay: .18s, 3.6s; }
+    /* disentuh: goyang berhenti, kartu condong ke arah jari dan terangkat */
+    html:not(.gl-on) .it3d-touch:active {
+        animation: none !important;
+        transform: perspective(800px) rotateX(-5deg) translateY(-6px) scale(1.012);
+        transition: transform .12s ease-out;
+    }
+}
+
+/* ---------- Aksesibilitas & cetak ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .it3d, .page-enter .content-body > *, .page-enter .rp-tiles .tile, .modal-dialog {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}
+@media print {
+    .it3d, .modal-dialog, .content-body > *, .tile, .sticker-sheet, .sticker {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        box-shadow: none !important;
+    }
+    #voice-hello { display: none !important; }
+}
